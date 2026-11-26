@@ -333,7 +333,8 @@
   const CONFIG = {
     herName: "",          // masalan: "Dilnoza" — qo'shilsa, savolda ismi chiqadi
     yourName: "",         // masalan: "Jasur" — xat va oxirida imzo bo'ladi
-    letterHello: ""       // masalan: "Assalomu alaykum, Dilnoza."
+    letterHello: "",      // masalan: "Assalomu alaykum, Dilnoza."
+    notifyKey: "2c84f2e4-0154-47c8-a3ae-5e705f65538f" // web3forms.com access key — bo'sh bo'lsa xabar yuborilmaydi
   };
   /* ================================ */
 
@@ -565,10 +566,29 @@
 
   yesBtn.addEventListener("click", () => {
     noBtn.style.display = "none";
+    notifyYes();
     chime();
     burstHearts();
     go(3);
   });
+
+  function notifyYes(){
+    if (!CONFIG.notifyKey) return;
+    try {
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: CONFIG.notifyKey,
+          subject: "U “Ha” dedi ❤️ — yarashish sayti",
+          message: "Yarashish saytida “Ha” tugmasi bosildi.",
+          vaqt: new Date().toLocaleString("uz-UZ"),
+          sahifa: location.href
+        }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  }
 
   /* ---------- yuraklar portlashi ---------- */
   function burstHearts(){
