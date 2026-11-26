@@ -83,14 +83,14 @@
     position:relative; z-index:2;
     min-height:100vh; min-height:100dvh;
     display:grid; place-items:center;
-    padding:clamp(18px,4vw,56px);
+    padding:0 clamp(18px,4vw,56px);
   }
   .screen{
     grid-area:1/1; width:100%; max-width:760px;
     display:flex; flex-direction:column; align-items:center; text-align:center;
     opacity:0; visibility:hidden; transform:translateY(18px);
     transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1), visibility .8s;
-    padding:max(12px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom));
+    padding:max(18px, env(safe-area-inset-top)) 0 max(18px, env(safe-area-inset-bottom));
     max-height:100vh; max-height:100dvh; overflow-y:auto; overscroll-behavior:contain;
     scrollbar-width:none;
   }
@@ -170,8 +170,17 @@
   }
   .letter p:last-of-type{margin-bottom:0}
   .letter .sign{
-    margin-top:clamp(22px,3.4vw,30px); text-align:right;
+    margin-top:clamp(18px,3vw,26px); text-align:right;
     font-family:var(--serif); font-style:italic; font-size:clamp(16px,2.4vw,20px); color:var(--ink-soft);
+  }
+  .letter .dropcap::first-letter{
+    font-family:var(--serif); font-size:3.05em; line-height:.82; float:left;
+    padding:.06em .14em 0 0; color:var(--rose-deep);
+  }
+  .ornament{
+    text-align:center; color:var(--gold); letter-spacing:.7em; padding-left:.7em;
+    font-family:var(--serif); font-size:clamp(15px,2vw,17px); opacity:.85;
+    margin-top:clamp(16px,2.6vw,22px);
   }
   .reveal{opacity:0}
   .screen.active .reveal{
@@ -215,9 +224,19 @@
     36%{transform:scale(1.05)}
   }
   .final-note{margin-top:clamp(16px,2.6vw,24px); max-width:36ch; font-size:clamp(14.5px,2vw,16.5px); font-weight:300; line-height:1.8; color:var(--ink-soft)}
+  .final-note + .final-note{margin-top:6px}
   .final-sign{margin-top:clamp(22px,3.6vw,34px); font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.4vw,21px); color:var(--ink)}
   .final-date{margin-top:10px; font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:rgba(122,90,96,.7)}
   #burst{position:fixed; inset:0; z-index:9; pointer-events:none}
+  .scroll-cue{
+    position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:13;
+    transform:translateX(-50%); pointer-events:none;
+    font-family:var(--sans); font-size:10px; font-weight:600; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--rose-deep); opacity:0; transition:opacity .45s ease;
+    animation:bob 2s ease-in-out infinite;
+  }
+  .scroll-cue.on{opacity:.7}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
 
   /* ---------- motion prefs ---------- */
   @media (prefers-reduced-motion: reduce){
@@ -234,7 +253,10 @@
     h1{font-size:clamp(38px,7.5vw,64px)}
     .lead{margin-top:14px}
     .actions{margin-top:22px}
-    .letter p{font-size:clamp(16.5px,2.4vw,19px)}
+    .letter{padding:clamp(22px,4vw,38px) clamp(20px,4.4vw,40px)}
+    .letter p{font-size:clamp(16px,2.4vw,18.5px); line-height:1.62; margin-bottom:.95em}
+    .letter .to{margin-bottom:12px}
+    .letter .sign{margin-top:14px}
   }
 </style>
 </head>
@@ -252,7 +274,7 @@
   <section class="screen active" data-screen="0" aria-label="Boshlanish">
     <p class="kicker reveal" style="--d:100">sen uchun</p>
     <h1 class="reveal" style="--d:260">Assalomu<br><em>alaykum.</em></h1>
-    <p class="lead reveal" style="--d:460">Bu sahifani oson gapirish uchun emas — yuragimdan chiqqanini o‘zgarishsiz aytish uchun yozdim.</p>
+    <p class="lead reveal" style="--d:460">Bu sahifada shovqin yo‘q — faqat yuragimning ovozsiz gapi. O‘qib bo‘lgach, senga bitta savolim bor.</p>
     <div class="actions reveal" style="--d:640">
       <button class="btn start" id="startBtn">Boshlaymizmi?</button>
     </div>
@@ -262,12 +284,14 @@
   <section class="screen" data-screen="1" aria-label="Xat">
     <article class="letter">
       <p class="to reveal" style="--d:120" id="letterTo">Assalomu alaykum.</p>
-      <p class="reveal" style="--d:320">Oxirgi gaplarim seni xafa qildi. Xo‘p, men buni bilaman va yashirmayman.</p>
-      <p class="reveal" style="--d:600">Men haq bo‘lishni emas — seni yo‘qotmaslikni xohlayman. Urishgan kunlarimiz ham men uchun qadrli, chunki ular sen bilan bo‘lgan kunlar.</p>
-      <p class="reveal" style="--d:880">Seni o‘zgartirishga urinmayman. Faqat tinglashga, tushunishga va seni kuldirishga so‘z beraman.</p>
-      <p class="sign reveal" style="--d:1180">— chin dildan</p>
+      <p class="dropcap reveal" style="--d:320">Oxirgi gaplarim seni xafa qilganini bilaman. Kechqurun o‘ylab ko‘rdim: men o‘sha paytda seni tinglash o‘rniga o‘z gapimni isbotlashga urinibman. Eng og‘iri — sevgan odamimni o‘zim xafa qildim.</p>
+      <p class="reveal" style="--d:600">Sendan mukammallik kutmayman, o‘zim ham mukammal emasman. Faqat bir narsani so‘rayman: seni yo‘qotmaslik imkonini. Urishgan kunlarimiz ham men uchun qadrli — chunki ular sen bilan bo‘lgan kunlar.</p>
+      <p class="reveal" style="--d:880">Seni o‘zgartirishga urinmayman. Tinglashga, kechirim so‘rashga va seni yana kuldirishga so‘z beraman. Agar hozir gaplashishga tayyor bo‘lmasang — shoshilmayman, kutaman: men uchun vaqt emas, sen muhim.</p>
+      <p class="reveal" style="--d:1120">Seni sog‘indim. Buni aytishdan uyalmayman ham.</p>
+      <div class="ornament reveal" style="--d:1260" aria-hidden="true">· · ·</div>
+      <p class="sign reveal" style="--d:1380">— chin dildan</p>
     </article>
-    <div class="actions reveal" style="--d:1400">
+    <div class="actions reveal" style="--d:1550">
       <button class="btn" id="toQuestion">Davom etish</button>
     </div>
   </section>
@@ -276,7 +300,7 @@
   <section class="screen" data-screen="2" aria-label="Savol">
     <p class="kicker reveal" style="--d:80">bitta savol</p>
     <h2 class="reveal" style="--d:220">Yarashamizmi<em id="qName">?</em></h2>
-    <p class="hint reveal" style="--d:420">Faqat bir marta bos. Qolganini men o‘zim aytaman.</p>
+    <p class="hint reveal" style="--d:420">Faqat bir marta bos. Qolgan gapni yuzma-yuz aytaman.</p>
     <div class="actions reveal" style="--d:600">
       <button class="btn" id="yesBtn">Ha ❤️</button>
       <button class="btn ghost" id="noBtn" type="button">Yo‘q</button>
@@ -289,14 +313,16 @@
       <path d="M12 21s-7.6-4.7-9.5-9.2C1 8.4 2.6 4.9 5.8 4.1c2-.5 3.9.5 5 2 .4.6.8 1.2 1.2 1.9.4-.7.8-1.3 1.2-1.9 1.1-1.5 3-2.5 5-2 3.2.8 4.8 4.3 3.3 7.7C19.6 16.3 12 21 12 21z" opacity=".92"/>
     </svg>
     <h2 class="reveal" style="--d:120">Rahmat<em>.</em></h2>
-    <p class="final-note reveal" style="--d:380">Ertaga seni yana kuldirishga harakat qilaman. Bugun esa — shunchaki yoningda bo‘lishga.</p>
-    <p class="final-sign reveal" style="--d:620" id="finalSign">— men</p>
-    <p class="final-date reveal" style="--d:800">sen uchun, har kuni</p>
+    <p class="final-note reveal" style="--d:380">Bitta “ha” bilan kunimni yorug‘ qilding. Ertaga seni yana kuldirishga harakat qilaman.</p>
+    <p class="final-note reveal" style="--d:560">Bugun esa — shunchaki yoningda bo‘lishga.</p>
+    <p class="final-sign reveal" style="--d:740" id="finalSign">— men</p>
+    <p class="final-date reveal" style="--d:900">sen uchun, har kuni</p>
   </section>
 
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scroll-cue" id="scrollCue" aria-hidden="true">davomi pastda ↓</div>
 <canvas id="burst" aria-hidden="true"></canvas>
 
 <script>
@@ -341,8 +367,21 @@
     from.classList.remove("active");
     setTimeout(() => from.classList.remove("leaving"), 800);
     to.classList.add("active");
+    to.scrollTop = 0;
     current = index;
+    requestAnimationFrame(refreshCue);
   }
+
+  const cue = document.getElementById("scrollCue");
+  function refreshCue(){
+    const s = screens[current];
+    const more = s.scrollHeight - s.scrollTop - s.clientHeight > 12;
+    cue.classList.toggle("on", more);
+  }
+  screens.forEach(s => s.addEventListener("scroll", refreshCue, {passive: true}));
+  addEventListener("resize", refreshCue);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshCue);
+  requestAnimationFrame(refreshCue);
 
   document.getElementById("startBtn").addEventListener("click", () => go(1));
   document.getElementById("toQuestion").addEventListener("click", () => go(2));
@@ -525,6 +564,7 @@
   }
 
   yesBtn.addEventListener("click", () => {
+    noBtn.style.display = "none";
     chime();
     burstHearts();
     go(3);
